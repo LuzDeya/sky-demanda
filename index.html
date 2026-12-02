@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKY Airline – Demanda de pasajeros por ruta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="hero"><h1>Demanda de pasajeros por ruta</h1>
+<p class="sub">SKY Airline · pronóstico mensual con regresión lineal para planificar capacidad y promociones</p></div>
+<nav role="tablist" id="tabs">
+<button role="tab" data-t="pro" aria-selected="true">Pronóstico</button>
+<button role="tab" data-t="sim" aria-selected="false">Simulador</button>
+<button role="tab" data-t="ren" aria-selected="false">Precisión del modelo</button>
+<button role="tab" data-t="est" aria-selected="false">Estacionalidad</button>
+</nav>
+
+<section id="pro" class="on">
+<div class="row"><label>Ruta<select id="rutaP"></select></label></div>
+<div class="panel"><h2 id="tP"></h2><div id="cP"></div>
+<p class="mut">Línea morada: demanda real. Línea verde: pronóstico a 3 meses con rango aproximado (±1,96 × RMSE de prueba).</p></div>
+<div class="panel"><table id="tbP"></table></div>
+<div class="story" id="stP"></div>
+</section>
+
+<section id="sim">
+<div class="panel"><div class="row">
+<label>Ruta<select id="rutaS"></select></label>
+<label>Mes a predecir<select id="mesS"></select></label></div>
+<div class="row">
+<label>Pasajeros mes anterior<input id="l1" type="number" min="0" step="1"></label>
+<label>Hace 2 meses<input id="l2" type="number" min="0" step="1"></label>
+<label>Hace 3 meses<input id="l3" type="number" min="0" step="1"></label></div>
+<p class="mut">Al elegir una ruta se cargan sus últimos 3 meses reales. Puedes cambiarlos para probar escenarios.</p>
+<div class="big" id="outS"></div><div class="mut" id="rngS"></div></div>
+<div class="story"><div><b>Qué pasa</b><span id="s1"></span></div><div><b>Por qué</b><span id="s2"></span></div><div><b>Qué hacer</b><span id="s3"></span></div></div>
+</section>
+
+<section id="ren">
+<div class="panel"><h2>Comparación en el conjunto de prueba (2024-12 a 2026-07)</h2><div style="overflow-x:auto"><table id="tbR"></table></div></div>
+<div class="panel"><h2>Total mensual: real vs. predicho (todas las rutas)</h2><div id="cR"></div></div>
+<div class="panel"><h2>Error porcentual medio (MAPE) por ruta</h2><div id="cM"></div></div>
+<div class="story"><div><b>Qué pasa</b><span id="r1"></span></div><div><b>Por qué</b><span id="r2"></span></div><div><b>Qué hacer</b><span id="r3"></span></div></div>
+</section>
+
+<section id="est">
+<div class="panel"><h2>Índice de estacionalidad (1,0 = promedio de la ruta)</h2><div id="cE"></div></div>
+<div class="story"><div><b>Qué pasa</b><span id="e1"></span></div><div><b>Por qué</b><span id="e2"></span></div><div><b>Qué hacer</b><span id="e3"></span></div></div>
+</section>
+
+<footer>Datos simulados con fines académicos; no son registros reales de SKY Airline. Modelo: regresión lineal con demanda de los 3 meses previos, mes y ruta.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
